@@ -10,11 +10,11 @@
  */
 class CommerceDiscountOffer extends Entity {
 
-    /**
+  /**
    * Implements EntityInterface::id().
    */
   public function id() {
-    return $this->discount_offer_id;
+    return isset($this->discount_offer_id) ? $this->discount_offer_id : NULL;
   }
 
   /**
@@ -22,6 +22,13 @@ class CommerceDiscountOffer extends Entity {
    */
   public function entityType() {
     return 'commerce_discount_offer';
+  }
+
+  /**
+   * Implements EntityInterface::bundle().
+   */
+  public function bundle() {
+    return $this->type;
   }
 
   /**
