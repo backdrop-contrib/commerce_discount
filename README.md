@@ -26,7 +26,7 @@ This module requires the following modules:
 
 ## Current Maintainers
 
-* Seeking maintainers.
+* [Eli Lisseck](https://github.com/elisseck)
 
 ## Credit
 
