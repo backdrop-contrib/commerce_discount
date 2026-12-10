@@ -10,17 +10,24 @@
  */
 class CommerceDiscount extends Entity {
 
-    /**
+  /**
    * Implements EntityInterface::id().
    */
   public function id() {
-    return $this->discount_id;
+    return isset($this->discount_id) ? $this->discount_id : NULL;
   }
 
   /**
    * Implements EntityInterface::entityType().
    */
   public function entityType() {
+    return 'commerce_discount';
+  }
+
+  /**
+   * Implements EntityInterface::bundle().
+   */
+  public function bundle() {
     return $this->type;
   }
 
@@ -28,7 +35,7 @@ class CommerceDiscount extends Entity {
    * Implements EntityInterface::label().
    */
   public function label() {
-    return t('Discount @id', array('@id' => $this->discount_id));
+    return $this->label;
   }
 
   /**
