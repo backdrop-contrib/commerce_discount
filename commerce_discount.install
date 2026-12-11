@@ -744,19 +744,26 @@ function commerce_discount_uninstall() {
   field_attach_delete_bundle('commerce_line_item', 'commerce_discount');
   field_attach_delete_bundle('commerce_line_item', 'product_discount');
 
-  // Then delete the related fields.
-  commerce_delete_field('commerce_discount_offer');
-  commerce_delete_field('commerce_fixed_amount');
-  commerce_delete_field('commerce_percentage');
-  commerce_delete_field('commerce_discounts');
-  commerce_delete_field('inline_conditions');
-  commerce_delete_field('commerce_free_shipping');
-  commerce_delete_field('commerce_percent_off_shipping');
-  commerce_delete_field('commerce_percent_off_ship_serv');
-  commerce_delete_field('commerce_free_products');
-  commerce_delete_field('commerce_discount_date');
-  commerce_delete_field('discount_usage_per_person');
-  commerce_delete_field('discount_usage_limit');
+  // Then delete the related fields if they still exist.
+  $field_names = array(
+    'commerce_discount_offer',
+    'commerce_fixed_amount',
+    'commerce_percentage',
+    'commerce_discounts',
+    'inline_conditions',
+    'commerce_free_shipping',
+    'commerce_percent_off_shipping',
+    'commerce_percent_off_ship_serv',
+    'commerce_free_products',
+    'commerce_discount_date',
+    'discount_usage_per_person',
+    'discount_usage_limit',
+  );
+  foreach ($field_names as $field_name) {
+    if (field_read_field($field_name, array('include_inactive' => TRUE))) {
+      commerce_delete_field($field_name);
+    }
+  }
 
   // Delete all rules added by commerce_discount module.
   $query = new EntityFieldQuery();
