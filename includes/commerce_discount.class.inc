@@ -32,6 +32,13 @@ class CommerceDiscount extends Entity {
   }
 
   /**
+   * Checks whether the discount has a certain exportable status.
+   */
+  public function hasStatus($status) {
+    return entity_plus_has_status('commerce_discount', $this, $status);
+  }
+
+  /**
    * Implements EntityInterface::uri().
    */
   public function uri() {

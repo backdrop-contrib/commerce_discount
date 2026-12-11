@@ -7,6 +7,9 @@ package = Commerce (contrib)
 dependencies[] = number
 dependencies[] = entity
 dependencies[] = entityreference
+dependencies[] = entity_plus
+dependencies[] = entity_ui
+dependencies[] = rules
 dependencies[] = inline_entity_form (>=1.5)
 dependencies[] = list
 dependencies[] = options

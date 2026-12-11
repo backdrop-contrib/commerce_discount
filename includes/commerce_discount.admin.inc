@@ -419,7 +419,7 @@ function _commerce_discount_name_exists($value) {
   // Prefix with 'discount_'.
   $name = 'discount_' . $value;
 
-  return entity_load_single('commerce_discount', $name);
+  return entity_load('commerce_discount', $name);
 }
 
 /**
