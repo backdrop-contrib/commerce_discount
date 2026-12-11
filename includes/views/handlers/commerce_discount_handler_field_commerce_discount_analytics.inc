@@ -26,7 +26,7 @@ class commerce_discount_handler_field_commerce_discount_analytics extends views_
    */
   public function render($values) {
     // Wrap the discount entity found.
-    $wrapper = entity_metadata_wrapper('commerce_discount', entity_load_single('commerce_discount', $this->get_value($values, 'discount_id')));
+    $wrapper = entity_metadata_wrapper('commerce_discount', entity_load('commerce_discount', $this->get_value($values, 'discount_id')));
 
     return theme(
       'item_list',
