@@ -422,7 +422,7 @@ function commerce_discount_rules_event_info() {
  */
 function commerce_discount_compatibility_check(EntityBackdropWrapper $order_wrapper, $discount_name) {
   // Ensure the discount we're loading still exists.
-  if (!$discount = entity_load_single('commerce_discount', $discount_name)) {
+  if (!$discount = entity_load('commerce_discount', $discount_name)) {
     return FALSE;
   }
 
@@ -446,7 +446,7 @@ function commerce_discount_compatibility_check(EntityBackdropWrapper $order_wrap
  */
 function commerce_discount_line_item_compatibility_check(EntityBackdropWrapper $line_item_wrapper, $discount_name) {
   // Ensure the discount we're loading still exists.
-  if (!$discount = entity_load_single('commerce_discount', $discount_name)) {
+  if (!$discount = entity_load('commerce_discount', $discount_name)) {
     return FALSE;
   }
 
@@ -484,7 +484,7 @@ function _commerce_discount_check_compatibility($discount, $price) {
   // Ensure none of them indicate they are incompatible with the current one.
   foreach ($applied_discounts as $applied_discount_id => $applied_discount_name) {
     // Determine the strategy of the existing discount.
-    $existing_discount = entity_load_single('commerce_discount', $applied_discount_name);
+    $existing_discount = entity_load('commerce_discount', $applied_discount_name);
     $existing_strategy = commerce_discount_get_compatibility_strategy($existing_discount);
 
     // If the discount is compatible with any other discount, continue on.
@@ -1054,7 +1054,7 @@ function commerce_discount_shipping_service($order_wrapper, $discount_name) {
   }
 
   // Load the discount to find the free shipping service and strategy.
-  $discount = entity_load_single('commerce_discount', $discount_name);
+  $discount = entity_load('commerce_discount', $discount_name);
   $discount_wrapper = entity_metadata_wrapper('commerce_discount', $discount);
   $discount_offer_wrapper = $discount_wrapper->commerce_discount_offer;
   $shipping_discount_offer_type = $discount_offer_wrapper->getBundle();
@@ -1529,7 +1529,7 @@ function _commerce_discount_operator_options() {
  * Rules condition callback: evaluate maximum usage per-person of a discount.
  */
 function commerce_discount_usage_max_usage_per_person($order, $discount_name) {
-  if (!$discount = entity_load_single('commerce_discount', $discount_name)) {
+  if (!$discount = entity_load('commerce_discount', $discount_name)) {
     return FALSE;
   }
   $per_person_limit = FALSE;
@@ -1554,7 +1554,7 @@ function commerce_discount_usage_max_usage_per_person($order, $discount_name) {
  * Rules condition callback: evaluate maximum usage of a discount.
  */
 function commerce_discount_usage_max_usage($order, $discount_name) {
-  if (!$discount = entity_load_single('commerce_discount', $discount_name)) {
+  if (!$discount = entity_load('commerce_discount', $discount_name)) {
     return FALSE;
   }
   $limit = FALSE;
@@ -1578,7 +1578,7 @@ function commerce_discount_usage_max_usage($order, $discount_name) {
  * Rules condition: Check discount can be applied.
  */
 function commerce_discount_date_condition($discount_name) {
-  if (!$discount = entity_load_single('commerce_discount', $discount_name)) {
+  if (!$discount = entity_load('commerce_discount', $discount_name)) {
     return FALSE;
   }
   if (!isset($discount->commerce_discount_date[LANGUAGE_NONE])) {

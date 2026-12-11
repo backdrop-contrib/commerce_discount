@@ -766,7 +766,7 @@ function commerce_discount_uninstall() {
     ->execute();
 
   if (!empty($result)) {
-    rules_config_delete(array_keys(reset($result)));
+    entity_delete_multiple('rules_config', array_keys(reset($result)));
   }
 
   // Delete variable settings.

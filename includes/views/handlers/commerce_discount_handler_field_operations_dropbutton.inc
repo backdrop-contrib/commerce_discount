@@ -27,7 +27,7 @@ class commerce_discount_handler_field_operations_dropbutton extends views_handle
   public function render($values) {
     // Load the line item and return its title.
     $discount_id = $this->get_value($values, 'discount_id');
-    $commerce_discount = entity_load_single('commerce_discount', $discount_id);
+    $commerce_discount = entity_load('commerce_discount', $discount_id);
 
     $entity_info = entity_get_info('commerce_discount');
     $path = $entity_info['admin ui']['path'] . '/manage';
@@ -39,14 +39,14 @@ class commerce_discount_handler_field_operations_dropbutton extends views_handle
       'title' => t('edit'),
     );
 
-    if (!entity_has_status('commerce_discount', $commerce_discount, ENTITY_IN_CODE)) {
+    if (!entity_plus_has_status('commerce_discount', $commerce_discount, ENTITY_IN_CODE)) {
       $links[] = array(
         'href'  => $path . '/' . $commerce_discount->name . '/delete',
         'title' => t('delete'),
         'query' => backdrop_get_destination(),
       );
     }
-    elseif (entity_has_status('commerce_discount', $commerce_discount, ENTITY_OVERRIDDEN)) {
+    elseif (entity_plus_has_status('commerce_discount', $commerce_discount, ENTITY_OVERRIDDEN)) {
       $links[] = array(
         'href'  => $path . '/' . $commerce_discount->name . '/revert',
         'title' => t('revert'),
