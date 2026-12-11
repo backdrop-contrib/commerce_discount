@@ -785,7 +785,8 @@ function commerce_discount_update_last_removed() {
  */
 function commerce_discount_update_1000() {
   $config = config('commerce_discount.settings');
-  $config->set('commerce_discount_line_item_types', update_variable_get('commerce_discount_line_item_types', array('product_discount')));
+  $default = array_values(array_diff(commerce_product_line_item_types(), array('product_discount')));
+  $config->set('commerce_discount_line_item_types', update_variable_get('commerce_discount_line_item_types', $default));
   $config->save();
 
   update_variable_del('commerce_discount_line_item_types');
