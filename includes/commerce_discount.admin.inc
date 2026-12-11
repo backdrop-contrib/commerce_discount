@@ -57,7 +57,7 @@ class CommerceDiscountUIController extends EntityDefaultUIController {
       'title' => 'Discounts',
       'description' => 'Manage discounts.',
       'page callback' => 'commerce_discount_overview_form',
-      'access callback' => 'entity_access',
+      'access callback' => 'entity_ui_access',
       'access arguments' => array('view', $this->entityType),
       'file' => 'includes/commerce_discount.admin.inc',
       'file path' => backdrop_get_path('module', 'commerce_discount'),
