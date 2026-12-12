@@ -5,6 +5,8 @@
  * Commerce Discounts tests.
  */
 
+require_once __DIR__ . '/commerce_discount_base.test';
+
 /**
  * Testing commerce discounts functionality.
  */
@@ -52,14 +54,20 @@ class CommerceDiscountTest extends CommerceDiscountTestBase {
 }';
 
     // Import the discount.
-    $import = entity_import('commerce_discount', $exported_discount);
+    $import = entity_plus_import('commerce_discount', $exported_discount);
     $this->assertNotNull($import, 'Entity export JSON imported successfully.');
-    entity_save('commerce_discount', $import);
+    entity_plus_save('commerce_discount', $import);
 
     // Export the discount to make sure it's identical to the import string.
-    $discount = entity_load_single('commerce_discount', $import->discount_id);
-    $export = entity_export('commerce_discount', $discount);
-    $this->assertTrue($exported_discount == $export, 'Exported discount is identical to its origin.');
+    $discount = entity_load('commerce_discount', $import->discount_id);
+    $export = entity_plus_export('commerce_discount', $discount);
+    // Compare the decoded exports, as Backdrop may order the fields
+    // differently. Backdrop's Entity class also adds the runtime property
+    // is_active_revision to the discount and its offer, which the export
+    // includes; leave it out of the comparison.
+    $decoded_export = backdrop_json_decode($export);
+    unset($decoded_export['is_active_revision'], $decoded_export['commerce_discount_offer']['is_active_revision']);
+    $this->assertEqual($decoded_export, backdrop_json_decode($exported_discount), 'Exported discount is identical to its origin.');
   }
 
   /**
@@ -77,7 +85,7 @@ class CommerceDiscountTest extends CommerceDiscountTestBase {
 
     // Disable the discount.
     $discount->status = FALSE;
-    entity_save('commerce_discount', $discount);
+    entity_plus_save('commerce_discount', $discount);
 
     $order_wrapper = commerce_cart_order_refresh($order);
     $line_items = $order_wrapper->value()->commerce_line_items[LANGUAGE_NONE];
@@ -108,7 +116,7 @@ class CommerceDiscountTest extends CommerceDiscountTestBase {
 
     // Disable the discount.
     $discount->status = FALSE;
-    entity_save('commerce_discount', $discount);
+    entity_plus_save('commerce_discount', $discount);
 
     // Re-save the order.
     // Check if the discount was applied on the order total price.
@@ -143,7 +151,7 @@ class CommerceDiscountTest extends CommerceDiscountTestBase {
 
     // Disable the discount.
     $discount->status = FALSE;
-    entity_save('commerce_discount', $discount);
+    entity_plus_save('commerce_discount', $discount);
 
     // Recalculate discounts.
     $order_wrapper = commerce_cart_order_refresh($order);
@@ -194,7 +202,7 @@ class CommerceDiscountTest extends CommerceDiscountTestBase {
 
     // Disable the discount.
     $discount->status = FALSE;
-    entity_save('commerce_discount', $discount);
+    entity_plus_save('commerce_discount', $discount);
 
     // Recalculate discounts.
     $order_wrapper = commerce_cart_order_refresh($order);
@@ -230,7 +238,7 @@ class CommerceDiscountTest extends CommerceDiscountTestBase {
 
     // Disable the discount.
     $discount->status = FALSE;
-    entity_save('commerce_discount', $discount);
+    entity_plus_save('commerce_discount', $discount);
 
     // Re-save the order.
     // Check if the discount was applied on the order total price.
@@ -263,7 +271,7 @@ class CommerceDiscountTest extends CommerceDiscountTestBase {
 
     // Disable the discount.
     $discount->status = FALSE;
-    entity_save('commerce_discount', $discount);
+    entity_plus_save('commerce_discount', $discount);
 
     $order_wrapper = commerce_cart_order_refresh($order);
 
@@ -295,7 +303,7 @@ class CommerceDiscountTest extends CommerceDiscountTestBase {
 
     // Disable the discount.
     $discount->status = FALSE;
-    entity_save('commerce_discount', $discount);
+    entity_plus_save('commerce_discount', $discount);
 
     $order_wrapper = commerce_cart_order_refresh($order);
 
@@ -327,7 +335,7 @@ class CommerceDiscountTest extends CommerceDiscountTestBase {
     // View the cart.
     $this->backdropGet('cart');
     $product_price = $this->xpath('//td[contains(@class, "views-field-commerce-unit-price")]');
-    $this->assertTrue(trim((string) $product_price[0]->{0}) == $formatted_discounted_price, 'Discounted product price is shown on the cart.');
+    $this->assertTrue(trim((string) $product_price[0]) == $formatted_discounted_price, 'Discounted product price is shown on the cart.');
   }
 
   /**

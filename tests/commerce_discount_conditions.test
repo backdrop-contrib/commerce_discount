@@ -5,6 +5,8 @@
  * Commerce Discounts inline conditions tests.
  */
 
+require_once __DIR__ . '/commerce_discount_base.test';
+
 /**
  * Test inline conditions.
  */
@@ -110,7 +112,7 @@ class CommerceDiscountConditionsTest extends CommerceDiscountTestBase {
           ),
         ),
       );
-      entity_save('commerce_discount', $discount);
+      entity_plus_save('commerce_discount', $discount);
     }
 
     // Loop through each element of the test matrix and run the tests.
@@ -151,7 +153,7 @@ class CommerceDiscountConditionsTest extends CommerceDiscountTestBase {
         ),
       ),
     );
-    entity_save('commerce_discount', $discount);
+    entity_plus_save('commerce_discount', $discount);
 
     // Calculated price has discount.
     $calculated_data = commerce_product_calculate_sell_price($this->products['c']);

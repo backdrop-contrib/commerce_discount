@@ -5,6 +5,8 @@
  * Commerce Discounts date tests.
  */
 
+require_once __DIR__ . '/commerce_discount_base.test';
+
 /**
  * Testing commerce discount date functionality.
  */

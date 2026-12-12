@@ -1,0 +1,45 @@
+diff --git a/inline_conditions.field.inc b/inline_conditions.field.inc
+index 427b1a1..ae3a4b6 100644
+--- a/inline_conditions.field.inc
++++ b/inline_conditions.field.inc
+@@ -203,8 +203,12 @@ function inline_conditions_field_widget_form(&$form, &$form_state, $field, $inst
+     $items[] = array('condition_name' => '', 'condition_settings' => array());
+   }
+ 
++  // Backdrop field instances have no numeric ID, so build an identifier that
++  // is unique for this field: the entity type and bundle of the instance.
++  $instance_id = $instance['entity_type'] . '-' . $instance['bundle'];
++
+   foreach ($items as $delta => $item) {
+-    $settings_wrapper_id = sprintf('inline-conditions-settings-wrapper-%s-%s', $instance['id'], $delta);
++    $settings_wrapper_id = sprintf('inline-conditions-settings-wrapper-%s-%s', $instance_id, $delta);
+ 
+     // Condition selector.
+     $element[$delta]['condition_name'] = array(
+@@ -251,7 +255,7 @@ function inline_conditions_field_widget_form(&$form, &$form_state, $field, $inst
+     // Remove condition button.
+     $element[$delta]['remove_condition'] = array(
+       '#type' => 'button',
+-      '#name' => $field['field_name'] . '-' . $instance['id'] . '-' . $delta . '-remove_condition',
++      '#name' => $field['field_name'] . '-' . $instance_id . '-' . $delta . '-remove_condition',
+       '#value' => t('Remove'),
+       '#ajax' => array(
+         'callback' => 'inline_conditions_form_ajax_callback',
+@@ -285,7 +289,7 @@ function inline_conditions_field_widget_form(&$form, &$form_state, $field, $inst
+   // Prepare the action buttons.
+   $element['and_condition'] = array(
+     '#type' => 'button',
+-    '#name' => sprintf('%s-%s-and-condition', $field['field_name'], $instance['id']),
++    '#name' => sprintf('%s-%s-and-condition', $field['field_name'], $instance_id),
+     '#value' => t('Attach AND condition'),
+     '#ajax' => array(
+       'callback' => 'inline_conditions_form_ajax_callback',
+@@ -299,7 +303,7 @@ function inline_conditions_field_widget_form(&$form, &$form_state, $field, $inst
+   );
+   $element['or_condition'] = array(
+     '#type' => 'button',
+-    '#name' => sprintf('%s-%s-or-condition', $field['field_name'], $instance['id']),
++    '#name' => sprintf('%s-%s-or-condition', $field['field_name'], $instance_id),
+     '#value' => t('Attach OR condition'),
+     '#ajax' => array(
+       'callback' => 'inline_conditions_form_ajax_callback',

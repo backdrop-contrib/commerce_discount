@@ -5,6 +5,10 @@
  * Commerce Discounts test base.
  */
 
+// Backdrop has no class registry for test files, so load the Commerce base
+// test class from wherever Commerce is installed.
+require_once BACKDROP_ROOT . '/' . backdrop_get_path('module', 'commerce') . '/tests/commerce_base.test';
+
 /**
  * Base class for commerce discount tests.
  */
@@ -72,13 +76,17 @@ class CommerceDiscountTestBase extends CommerceBaseTestCase {
 
     // Create a dummy product display content type.
     $this->createDummyProductDisplayContentType();
+    // Commerce statically caches the product fields it injects into product
+    // displays. It was filled before the product reference field existed, so
+    // reset it and the field info cache for the product price to be displayed.
+    backdrop_static_reset('commerce_product_reference_field_extra_fields');
+    field_info_cache_clear();
 
     // Create a product display node.
     $this->product_node = $this->createDummyProductNode(array($this->product->product_id), 'Product One node');
 
     // Set the default country to US.
-    // TODO This variable was probably removed in Backdrop without replacement.
-    variable_set('site_default_country', 'US');
+    config_set('system.date', 'default_country', 'US');
   }
 
   /**

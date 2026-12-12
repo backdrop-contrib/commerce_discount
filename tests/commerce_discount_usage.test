@@ -5,6 +5,8 @@
  * Commerce Discounts usage tests.
  */
 
+require_once __DIR__ . '/commerce_discount_base.test';
+
 /**
  * Testing commerce discount usage module functionality.
  */
