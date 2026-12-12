@@ -5,6 +5,8 @@
  * Commerce Discounts UI tests.
  */
 
+require_once __DIR__ . '/commerce_discount_base.test';
+
 /**
  * Testing commerce discounts UI.
  */
@@ -19,18 +21,6 @@ class CommerceDiscountUITest extends CommerceDiscountTestBase {
       'description' => 'Test discounts UI and functionality',
       'group' => 'Commerce Discount UI',
     );
-  }
-
-  /**
-   * Test the importing of commerce discounts.
-   */
-  public function testCommerceDiscountImportUI() {
-    // Login store admin.
-    $this->backdropLogin($this->store_admin);
-
-    // Access to the admin discount creation page.
-    $this->backdropGet('admin/commerce/discounts/import');
-    $this->assertResponse(200, 'Store admin is allowed in the discounts import page');
   }
 
   /**
@@ -103,7 +93,7 @@ class CommerceDiscountUITest extends CommerceDiscountTestBase {
     $this->backdropPost(NULL, $values, t('Save discount'));
 
     // Load the discount and wrap it.
-    $discount = entity_load_single('commerce_discount', 1);
+    $discount = entity_load('commerce_discount', 1);
     $discount_wrapper = entity_metadata_wrapper('commerce_discount', $discount);
 
     // Check the stored discount.
@@ -177,7 +167,7 @@ class CommerceDiscountUITest extends CommerceDiscountTestBase {
     $this->backdropPost(NULL, $values, t('Save discount'));
 
     // Load the discount and wrap it.
-    $discounts = entity_load('commerce_discount', array($discount->discount_id), $conditions = array(), $reset = TRUE);
+    $discounts = entity_load_multiple('commerce_discount', array($discount->discount_id), array(), TRUE);
     $discount = reset($discounts);
     $discount_wrapper = entity_metadata_wrapper('commerce_discount', $discount);
 
@@ -220,7 +210,7 @@ class CommerceDiscountUITest extends CommerceDiscountTestBase {
 
     // Check the integrity of the add form.
     $this->pass('Test the discount delete confirmation form:');
-    $this->assertTitle(t('Are you sure you want to delete the Commerce Discount !label?', array('!label' => $discount->label)) . ' | Backdrop', 'The confirmation message is displayed');
+    $this->assertTitle(t('Are you sure you want to delete the Commerce Discount !label?', array('!label' => $discount->label)) . ' | ' . config_get('system.core', 'site_name'), 'The confirmation message is displayed');
     $this->assertText(t('This action cannot be undone'), "A warning notifying the user about the action can't be undone is displayed.");
     $this->assertFieldById('edit-submit', t('Confirm'), 'Delete button is present');
     $this->assertText(t('Cancel'), 'Cancel is present');

@@ -4,12 +4,6 @@ description = Test discounts functionality
 group = Commerce Discount
 file = commerce_discount.test
 
-[CommerceDiscountTestBase]
-name = CommerceDiscountTestBase
-description = CommerceDiscountTestBase
-group = commerce_discount
-file = commerce_discount_base.test
-
 [CommerceDiscountConditionsTest]
 name = Discounts inline conditions
 description = Test discounts inline conditions

@@ -5,6 +5,8 @@
  * Commerce Discounts date UI tests.
  */
 
+require_once __DIR__ . '/commerce_discount_base.test';
+
 /**
  * Testing commerce discount date UI.
  */
@@ -15,7 +17,7 @@ class CommerceDiscountDateUITest extends CommerceDiscountTestBase {
    *
    * @var string
    */
-  protected $dateFormat = 'm/d/Y';
+  protected $dateFormat = 'd/m/Y';
 
   /**
    * The number of seconds in a day (60 * 60 * 24).
@@ -73,7 +75,7 @@ class CommerceDiscountDateUITest extends CommerceDiscountTestBase {
     $this->backdropPost(NULL, $values, t('Save discount'));
 
     // Load the discount and wrap it.
-    $discount = entity_load_single('commerce_discount', 1);
+    $discount = entity_load('commerce_discount', 1);
     $wrapper = entity_metadata_wrapper('commerce_discount', $discount);
 
     // Check the usage fields of the stored discount.
@@ -124,7 +126,7 @@ class CommerceDiscountDateUITest extends CommerceDiscountTestBase {
     $this->backdropPost(NULL, $values, t('Save discount'));
 
     // Load the discount from the database and wrap it.
-    $discounts = entity_load('commerce_discount', array($discount->discount_id), $conditions = array(), $reset = TRUE);
+    $discounts = entity_load_multiple('commerce_discount', array($discount->discount_id), array(), TRUE);
     $wrapper = entity_metadata_wrapper('commerce_discount', reset($discounts));
 
     // Check the usage fields of the stored discount.

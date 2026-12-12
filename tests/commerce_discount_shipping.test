@@ -5,6 +5,8 @@
  * Commerce Discounts shipping tests.
  */
 
+require_once __DIR__ . '/commerce_discount_base.test';
+
 /**
  * Testing commerce shipping discounts functionality.
  */
@@ -107,7 +109,7 @@ class CommerceDiscountShippingTest extends CommerceDiscountTestBase {
     $this->assertText('Order total$30.00', t('Undiscounted order total with decent shipping and with unapplied discounted cheap shipping is correctly displayed on checkout review.'));
 
     // Remove discount.
-    entity_delete('commerce_discount', $discount->discount_id);
+    entity_delete_multiple('commerce_discount', array($discount->discount_id));
 
     // Create discount for the expensive shipping method with 'discount_all' strategy.
     $discount = $this->createDiscount('order_discount', 'free_shipping', $expensive_shipping_service_name, 'free_shipping', 'Free expensive shipping');
@@ -133,7 +135,7 @@ class CommerceDiscountShippingTest extends CommerceDiscountTestBase {
     $this->assertText('Order total$40.00', t('Order total with deluxe shipping and with discounted expensive shipping discount is correctly displayed on checkout review.'));
 
     // Remove discount.
-    entity_delete('commerce_discount', $discount->discount_id);
+    entity_delete_multiple('commerce_discount', array($discount->discount_id));
 
     // Create a free cheap shipping discount with discount_all strategy.
     $discount = $this->createDiscount('order_discount', 'free_shipping', $shipping_service_name, 'free_shipping', 'Free cheap shipping');
@@ -148,7 +150,7 @@ class CommerceDiscountShippingTest extends CommerceDiscountTestBase {
     );
     $percent_discount = $this->createDiscount('order_discount', 'percent_off_shipping', $offer, 'percent_off_shipping', '20% off shipping');
     $percent_discount->sort_order = 9;
-    entity_save('commerce_discount', $percent_discount);
+    entity_plus_save('commerce_discount', $percent_discount);
 
     $this->backdropPost(NULL, array(), t('Go back'));
     $this->assertText('Cheap shipping: $0.00', t('Cheap shipping price displayed correctly on checkout shipping with an expensive discount with discount_all strategy.'));
@@ -169,7 +171,7 @@ class CommerceDiscountShippingTest extends CommerceDiscountTestBase {
     $this->assertText('Order total$49.00', t('Order total with deluxe shipping and with a discount_all cheap shipping discount and a 20% "all" shipping discount is correctly displayed on checkout review.'));
 
     // Remove free shipping discount.
-    entity_delete('commerce_discount', $discount->discount_id);
+    entity_delete_multiple('commerce_discount', array($discount->discount_id));
 
     // Create shipping upgrade discount.
     $offer = array(
