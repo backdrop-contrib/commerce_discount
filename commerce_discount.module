@@ -26,6 +26,17 @@ function commerce_discount_autoload_info() {
 }
 
 /**
+ * Implements hook_config_info().
+ */
+function commerce_discount_config_info() {
+  $prefixes['commerce_discount.settings'] = array(
+    'label' => t('Commerce Discount settings'),
+    'group' => t('Configuration'),
+  );
+  return $prefixes;
+}
+
+/**
  * Implements hook_commerce_cart_order_refresh().
  */
 function commerce_discount_commerce_cart_order_refresh($order_wrapper) {
